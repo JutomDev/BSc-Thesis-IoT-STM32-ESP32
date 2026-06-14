@@ -1,0 +1,23 @@
+# Ignoruj śmieci systemowe
+.DS_Store
+Thumbs.db
+
+# Ignoruj dokumenty i archiwa (na wypadek skopiowania)
+*.docx
+*.pdf
+*.zip
+*.rar
+*.tmp
+~$*
+~*
+
+# Dla PlatformIO (ESP32)
+.pio/
+.vscode/
+
+# Dla STM32CubeIDE
+Debug/
+Release/
+.settings/
+.mxproject
+*.launch

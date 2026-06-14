@@ -1,0 +1,169 @@
+
+(rules PCB test_autoroute.dsn
+  (snap_angle 
+    fortyfive_degree
+  )
+  (autoroute_settings
+    (fanout off)
+    (autoroute on)
+    (postroute on)
+    (vias on)
+    (via_costs 50)
+    (plane_via_costs 5)
+    (start_ripup_costs 100)
+    (start_pass_no 1)
+    (layer_rule F.Cu
+      (active on)
+      (preferred_direction horizontal)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 5.0)
+    )
+    (layer_rule B.Cu
+      (active on)
+      (preferred_direction vertical)
+      (preferred_direction_trace_costs 3.0)
+      (against_preferred_direction_trace_costs 3.0)
+    )
+  )
+  (rule
+    (width 300.0)
+    (clearance 300.0)
+    (clearance 150.0 (type smd_to_turn_gap))
+    (clearance 75.0 (type smd))
+    (clearance 300.0 (type "kicad_default"))
+    (clearance 400.0 (type Analog,Default))
+    (clearance 300.0 (type PowerHigh,Default))
+    (clearance 300.0 (type PowerLogic,Default))
+  )
+  (padstack "Via[0-1]_600:300_um"
+    (shape
+      (circle F.Cu 600.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 600.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (padstack "Via[0-1]_800:400_um"
+    (shape
+      (circle F.Cu 800.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 800.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_600:300_um" "Via[0-1]_600:300_um" default
+  )
+  (via 
+    "Via[0-1]_800:400_um" "Via[0-1]_800:400_um" default
+  )
+  (via 
+    "Via[0-1]_600:300_um-kicad_default" "Via[0-1]_600:300_um" "kicad_default"
+  )
+  (via 
+    "Via[0-1]_800:400_um-kicad_default" "Via[0-1]_800:400_um" "kicad_default"
+  )
+  (via 
+    "Via[0-1]_600:300_um-Analog,Default" "Via[0-1]_600:300_um" Analog,Default
+  )
+  (via 
+    "Via[0-1]_800:400_um-Analog,Default" "Via[0-1]_800:400_um" Analog,Default
+  )
+  (via 
+    "Via[0-1]_600:300_um-PowerHigh,Default" "Via[0-1]_600:300_um" PowerHigh,Default
+  )
+  (via 
+    "Via[0-1]_800:400_um-PowerHigh,Default" "Via[0-1]_800:400_um" PowerHigh,Default
+  )
+  (via 
+    "Via[0-1]_600:300_um-PowerLogic,Default" "Via[0-1]_600:300_um" PowerLogic,Default
+  )
+  (via 
+    "Via[0-1]_800:400_um-PowerLogic,Default" "Via[0-1]_800:400_um" PowerLogic,Default
+  )
+  (via_rule
+    default "Via[0-1]_600:300_um"
+  )
+  (via_rule
+    "kicad_default" "Via[0-1]_600:300_um-kicad_default"
+  )
+  (via_rule
+    Analog,Default "Via[0-1]_600:300_um-Analog,Default"
+  )
+  (via_rule
+    PowerHigh,Default "Via[0-1]_800:400_um-PowerHigh,Default"
+  )
+  (via_rule
+    PowerLogic,Default "Via[0-1]_600:300_um-PowerLogic,Default"
+  )
+  (class default
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 300.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class "kicad_default"
+    GNDREF "Net-(BZ1--)" "Net-(D0-A)" "Net-(D1-A)" "Net-(D2-A)" "Net-(D3-A)" "Net-(D4-A)" "Net-(D5-A)"
+    "Net-(D6-A)" "Net-(D7-A)" "Net-(Display0-A)" "Net-(Display0-C)" "Net-(Display0-B)" "Net-(Display0-E)" "Net-(Display0-F)" "Net-(Display0-D)"
+    "Net-(Display0-G)" "Net-(Display0-DP)" "Net-(Q1-C)" "Net-(Q2-C)" "Net-(Q3-C)" "unconnected-(Enc0-PadMP)" "Net-(D0-K)" /PB7
+    "Net-(Q4-C)" "Net-(Q1-B)" "Net-(Q2-B)" "Net-(Q3-B)" "Net-(Q11-B)" /PC12 /PC13 /PD2
+    /PA9 /PA12 /PC6 /PC7 /PC8 /PA15 /PC10 /PC11
+    /PB15 /PB14 /PB13 /PB12 /PB3 "Net-(Q4-B)" /PB9 /PB8
+    /PB2 /PA11 /PB1 "unconnected-(U1-GPIO44{slash}D7{slash}RX-Pad8)" "unconnected-(U1-GPIO43{slash}D6{slash}TX-Pad7)" "unconnected-(U1-GPIO10{slash}D10{slash}A10{slash}MOSI-Pad11)" "unconnected-(U1-GPIO8{slash}D8{slash}A8{slash}SCK-Pad9)" "unconnected-(U1-GPIO4{slash}A3{slash}D3-Pad4)"
+    "unconnected-(U1-GPIO2{slash}A1{slash}D1-Pad2)" "unconnected-(U1-GPIO1{slash}A0{slash}D0-Pad1)" "unconnected-(U1-OUT_3V3-Pad12)" "unconnected-(U1-GPIO3{slash}A2{slash}D2-Pad3)" "unconnected-(U1-GPIO9{slash}D9{slash}A9{slash}MISO-Pad10)" "unconnected-(Enc0-PadMP)_1" "unconnected-(Nucleo-left1A-PA14-Pad7_15)" /PC15
+    "unconnected-(Nucleo-left1A-VIN_S1-Pad7_24)" /PC1 "unconnected-(Nucleo-left1A-PH1-Pad7_31)" "unconnected-(Nucleo-left1A-RESET_S1-Pad7_14)" "unconnected-(Nucleo-left1A-PD2-Pad7_4)" "unconnected-(Nucleo-left1A-E5V-Pad7_6)" /PC14 /PB0
+    "unconnected-(Nucleo-left1A-PA13-Pad7_13)" "unconnected-(Nucleo-left1A-PH0-Pad7_29)" /PC0 "unconnected-(Nucleo-left1A-VBAT-Pad7_33)" "unconnected-(Nucleo-left1A-VDD-Pad7_5)" /PC3 "unconnected-(Nucleo-left1A-BOOT0-Pad7_7)" /PA4
+    "unconnected-(Nucleo-left1A-IOREF_S1-Pad7_12)" /PA3 /PC5 /PB6 /PB5 /PB4 /PC4 /PA7
+    /PA6 /PA5 /PB10 "unconnected-(Nulceo-Right1B-U5V-Pad10_8)" /PA2 /PA8 /PC9 /PA10
+    "unconnected-(U2-D0-Pad31)" "unconnected-(U2-A0-Pad11)" "unconnected-(U2-D7-Pad38)" "unconnected-(U2-D8-Pad21)" "unconnected-(U2-NRST-Pad03)" "unconnected-(U2-D9-Pad22)" "unconnected-(U2-+3v3-Pad04)" "unconnected-(U2-A3-Pad14)"
+    "unconnected-(U2-D13-Pad26)" "unconnected-(U2-D10-Pad23)" "unconnected-(U2-Pad01)" "unconnected-(U2-IOREF-Pad02)" "unconnected-(U2-GND-Pad06)" "unconnected-(U2-D2-Pad33)" "unconnected-(U2-D1-Pad32)" "unconnected-(U2-GND-Pad27)"
+    "unconnected-(U2-VIN_5v-9v-Pad08)" "unconnected-(U2-D5-Pad36)" "unconnected-(U2-D15-Pad210)" "unconnected-(U2-D6-Pad37)" "unconnected-(U2-A1-Pad12)" "unconnected-(U2-D14-Pad29)"
+    (clearance_class "kicad_default")
+    (via_rule "kicad_default")
+    (rule
+      (width 300.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class Analog,Default
+    /PA0 /PC2 /PA1
+    (clearance_class Analog,Default)
+    (via_rule Analog,Default)
+    (rule
+      (width 300.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class PowerHigh,Default
+    "5V_L" "Net-(D8-K)"
+    (clearance_class PowerHigh,Default)
+    (via_rule PowerHigh,Default)
+    (rule
+      (width 500.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class PowerLogic,Default
+    "AVDD_R" "3.3V_L" "unconnected-(U2-AVDD-Pad28)"
+    (clearance_class PowerLogic,Default)
+    (via_rule PowerLogic,Default)
+    (rule
+      (width 400.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)
